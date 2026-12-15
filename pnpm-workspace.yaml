@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  "@clerk/shared@2.22.1": true
+  "@clerk/shared@3.48.1": true
+  esbuild@0.18.20: true
+  esbuild@0.19.12: true
+  esbuild@0.28.2: true
+  sharp@0.33.5: true
