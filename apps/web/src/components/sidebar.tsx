@@ -18,6 +18,7 @@ import {
 const sidebarItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Students", href: "/students", icon: Users },
+  { name: "Teachers", href: "/teachers", icon: Users },
   { name: "Attendance", href: "/attendance", icon: Clock },
   { name: "Exams", href: "/exams", icon: BookOpen },
   { name: "Timetable", href: "/timetable", icon: Calendar },
