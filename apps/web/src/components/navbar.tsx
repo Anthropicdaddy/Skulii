@@ -6,7 +6,7 @@ const navItems = [
   { name: "Dashboard", href: "/dashboard" },
   { name: "Students", href: "/students" },
   { name: "Teachers", href: "/teachers" },
-  { name: "Attendance", href: "/attendance" },
+  { name: "Attendance", href: "/attendance/mark" },
   { name: "Exams", href: "/exams" },
   { name: "Timetable", href: "/timetable" },
 ];

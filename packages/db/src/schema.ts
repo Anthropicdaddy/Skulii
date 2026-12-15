@@ -344,6 +344,9 @@ export const attendances = pgTable(
   "attendances",
   {
     id: uuid("id").defaultRandom().primaryKey(),
+    organization_id: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
     student_id: uuid("student_id")
       .notNull()
       .references(() => students.id, { onDelete: "cascade" }),
@@ -357,11 +360,15 @@ export const attendances = pgTable(
     created_at: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
+    updated_at: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (table) => ({
     studentIdx: index("attendances_student_idx").on(table.student_id),
     classIdx: index("attendances_class_idx").on(table.class_id),
     dateIdx: index("attendances_date_idx").on(table.date),
+    orgIdx: index("attendances_org_idx").on(table.organization_id),
   }),
 );
 
