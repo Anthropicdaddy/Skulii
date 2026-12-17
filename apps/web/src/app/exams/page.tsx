@@ -43,6 +43,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { ExamWithDetails } from "@school-erp/db";
 
+const ALL = "__all__";
+
 interface ClassOption {
   id: string;
   name: string;
@@ -64,8 +66,8 @@ export default function ExamsPage() {
   const [academicYearId, setAcademicYearId] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const [classFilter, setClassFilter] = useState("");
-  const [termFilter, setTermFilter] = useState("");
+  const [classFilter, setClassFilter] = useState(ALL);
+  const [termFilter, setTermFilter] = useState(ALL);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -87,8 +89,8 @@ export default function ExamsPage() {
   const fetchExams = useCallback(async () => {
     try {
       const result = await getExamsAction({
-        classId: classFilter || undefined,
-        termId: termFilter || undefined,
+        classId: classFilter === ALL ? undefined : classFilter,
+        termId: termFilter === ALL ? undefined : termFilter,
       });
       setExams(result);
     } catch {
@@ -211,7 +213,7 @@ export default function ExamsPage() {
               <SelectValue placeholder="All classes" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Classes</SelectItem>
+              <SelectItem value={ALL}>All Classes</SelectItem>
               {classes.map((c) => (
                 <SelectItem key={c.id} value={c.id}>
                   {c.name}
@@ -224,7 +226,7 @@ export default function ExamsPage() {
               <SelectValue placeholder="All terms" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Terms</SelectItem>
+              <SelectItem value={ALL}>All Terms</SelectItem>
               {terms.map((t) => (
                 <SelectItem key={t.id} value={t.id}>
                   {t.name}

@@ -6,3 +6,4 @@ export * from "./repositories/attendance";
 export * from "./repositories/school";
 export * from "./repositories/academics";
 export * from "./repositories/exams";
+export * from "./repositories/timetable";
