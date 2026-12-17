@@ -30,10 +30,12 @@ C:\Users\Peter\Skulii\            <- git root (moved here from C:\Users\Peter on
 │   │   ├── dashboard/             app shell (AuthWrapper + Sidebar); guard redirects to /onboarding
 │   │   ├── students/, teachers/   Phase 1 CRUD
 │   │   ├── attendance/            Phase 2 (mark, reports)
+│   │   ├── exams/                 Phase 3 (list/create, [id]/marks, results)
 │   │   ├── setup/                 classes, subjects, academic year
 │   │   └── unauthorized/
 │   ├── src/components/            sidebar, navbar, auth-wrapper, ui/*
-│   ├── src/lib/actions/           server actions: auth, onboarding, students, teachers, attendance, academics
+│   ├── src/lib/actions/           server actions: auth, onboarding, students, teachers, attendance, academics, exams
+│   ├── src/lib/grades.ts          Kenyan grading bands + percentage helper
 │   └── src/middleware.ts          clerkMiddleware + route role guards
 ├── packages/db/
 │   ├── .env.local                 copy of root env (gitignored)
@@ -41,7 +43,7 @@ C:\Users\Peter\Skulii\            <- git root (moved here from C:\Users\Peter on
 │   └── src/
 │       ├── schema.ts              all tables, enums, Zod insert schemas, types
 │       ├── client.ts              neon() + drizzle() — import schema via ./schema (no cycle)
-│       └── repositories/          students, teachers, attendance, school, academics
+│       └── repositories/          students, teachers, attendance, school, academics, exams
 ├── packages/lib/, packages/ui/    minimal shared packages (mostly unused)
 ├── .env.local                     root env (gitignored; drizzle.config.ts loads ../.. from packages/db)
 ├── .env.example                   env template
@@ -73,16 +75,16 @@ Never commit env files. If moving the repo, update `.env.local` in all three loc
 5. **Onboarding:** `/onboarding` provisions organization + admin user + current academic year + 3 terms; new users are redirected there from `requireOrganization()` and the dashboard layout; Clerk `publicMetadata.role` set to `school_admin`.
 6. **Academic setup module:** `/setup/classes` (classes with nested streams, create/delete), `/setup/subjects` (search, create/delete), `/setup/year` (current year + terms overview); org-scoped repo + actions; sidebar links.
 7. **Infrastructure fixes:** ClerkProvider isolated in a client `AuthWrapper` so builds work without keys at prerender; drizzle-kit upgraded to 0.31.11 (PG17 introspection bug); schema relations moved below all table definitions to avoid TDZ during build; db client imports `./schema` directly to break a circular init.
+8. **Phase 3 — Exams & Results:** `/exams` (list/create/delete with filters), `/exams/[id]/marks` (marks grid with upsert), `/exams/results` (exam analysis + student report cards), `apps/web/src/lib/grades.ts` (Kenyan grading bands). Unique index on `(exam_id, student_id)` added to `exam_results` and pushed to Neon.
 
 Git: repo pushed to `https://github.com/Anthropicdaddy/Skulii.git`, branch `main`, GitHub CLI authenticated as `Anthropicdaddy` with git credential helper configured globally.
 
 ## What is next
 
-- **Phase 3 — Exams & Results:** exam creation (name, subject, class, term, year, max marks, date), marks entry grid, result reports/analysis. Schema already has `exams` and `exam_results` tables. Note: exams require classes/subjects set up first (now available under `/setup`).
 - **Phase 4 — Timetable:** weekly grid per class/stream, add/edit entries, teacher conflict checks. `timetable_entries` table exists.
 - **Phase 5 — Finance (built last):** fee structures, invoices, payments (M-Pesa cash/bank), receipts, balances. Tables exist.
 - **Phase 6 — PWA polish:** install prompt, offline caching, icons, app shortcuts, metadata.
-- **Remaining gaps:** `/exams`, `/timetable`, `/reports`, `/finance`, `/settings` sidebar links currently 404 until their pages are built. `/sign-out` link also needs handling. Clerk session-token custom claim `role` must be configured in the Clerk dashboard for middleware RBAC to see it (middleware reads `sessionClaims.role`); otherwise role-guarded routes redirect to `/unauthorized`. No tests yet. README is only a title.
+- **Remaining gaps:** `/timetable`, `/reports`, `/finance`, `/settings` sidebar links currently 404 until their pages are built. `/sign-out` link also needs handling. Clerk session-token custom claim `role` must be configured in the Clerk dashboard for middleware RBAC to see it (middleware reads `sessionClaims.role`); otherwise role-guarded routes redirect to `/unauthorized`. No tests yet. README is only a title.
 
 ## Conventions / gotchas
 

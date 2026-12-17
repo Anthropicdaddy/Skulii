@@ -393,6 +393,10 @@ export const examResults = pgTable(
   (table) => ({
     examIdx: index("exam_results_exam_idx").on(table.exam_id),
     studentIdx: index("exam_results_student_idx").on(table.student_id),
+    examStudentIdx: uniqueIndex("exam_results_exam_student_idx").on(
+      table.exam_id,
+      table.student_id,
+    ),
   }),
 );
 

@@ -22,6 +22,7 @@ const sidebarItems = [
   { name: "Attendance", href: "/attendance/mark", icon: Clock },
   { name: "Attendance Reports", href: "/attendance/reports", icon: Calendar },
   { name: "Exams", href: "/exams", icon: BookOpen },
+  { name: "Results", href: "/exams/results", icon: BarChart3 },
   { name: "Timetable", href: "/timetable", icon: Calendar },
   { name: "Reports", href: "/reports", icon: BarChart3 },
   { name: "Finance", href: "/finance", icon: CreditCard },
