@@ -7,4 +7,5 @@ allowBuilds:
   esbuild@0.18.20: true
   esbuild@0.19.12: true
   esbuild@0.28.2: true
+  esbuild@0.25.12: true
   sharp@0.33.5: true
