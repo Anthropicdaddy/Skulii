@@ -1,6 +1,7 @@
 "use server";
 
 import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 import { db } from "@school-erp/db";
 import { users } from "@school-erp/db/src/schema";
 import { eq } from "drizzle-orm";
@@ -40,8 +41,13 @@ export async function requireOrganization() {
   const { organizationId, userId, role } =
     await getCurrentUserOrganizationId();
 
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
   if (!organizationId) {
-    throw new Error("No organization associated with this user");
+    // Signed in but no school set up yet
+    redirect("/onboarding");
   }
 
   return { organizationId, userId, role };

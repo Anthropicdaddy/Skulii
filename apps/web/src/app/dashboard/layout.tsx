@@ -1,11 +1,21 @@
 import { AuthWrapper } from "@/components/auth-wrapper";
 import Sidebar from "@/components/sidebar";
+import { getProvisioningStatus } from "@/lib/actions/onboarding";
+import { redirect } from "next/navigation";
 
-export default function DashboardLayout({
+export const dynamic = "force-dynamic";
+
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { provisioned } = await getProvisioningStatus();
+
+  if (!provisioned) {
+    redirect("/onboarding");
+  }
+
   return (
     <AuthWrapper>
       <div className="flex h-screen overflow-hidden">

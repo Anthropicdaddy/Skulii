@@ -73,15 +73,6 @@ export const organizations = pgTable(
   }),
 );
 
-export const organizationRelations = relations(organizations, ({ many }) => ({
-  users: many(users),
-  academicYears: many(academicYears),
-  classes: many(schoolClasses),
-  students: many(students),
-  teachers: many(teachers),
-  subjects: many(subjects),
-}));
-
 // ============================================================================
 // Users (Clerk-linked)
 // ============================================================================
@@ -113,18 +104,6 @@ export const users = pgTable(
     orgIdx: index("users_org_idx").on(table.organization_id),
   }),
 );
-
-export const userRelations = relations(users, ({ one, many }) => ({
-  organization: one(organizations, {
-    fields: [users.organization_id],
-    references: [organizations.id],
-  }),
-  studentProfile: one(students, { fields: [users.id], references: [students.user_id] }),
-  teacherProfile: one(teachers, { fields: [users.id], references: [teachers.user_id] }),
-  attendances: many(attendances),
-  examResults: many(examResults),
-  payments: many(payments),
-}));
 
 // ============================================================================
 // Academic Years & Terms
@@ -236,24 +215,13 @@ export const students = pgTable(
   },
   (table) => ({
     admissionIdx: uniqueIndex("students_admission_idx").on(
+      table.organization_id,
       table.admission_number,
     ),
     orgIdx: index("students_org_idx").on(table.organization_id),
     streamIdx: index("students_stream_idx").on(table.stream_id),
   }),
 );
-
-export const studentRelations = relations(students, ({ one, many }) => ({
-  organization: one(organizations, {
-    fields: [students.organization_id],
-    references: [organizations.id],
-  }),
-  user: one(users, { fields: [students.user_id], references: [users.id] }),
-  stream: one(streams, { fields: [students.stream_id], references: [streams.id] }),
-  attendances: many(attendances),
-  examResults: many(examResults),
-  payments: many(payments),
-}));
 
 // ============================================================================
 // Teachers
@@ -278,21 +246,13 @@ export const teachers = pgTable(
       .notNull(),
   },
   (table) => ({
-    staffIdx: uniqueIndex("teachers_staff_idx").on(table.staff_number),
+    staffIdx: uniqueIndex("teachers_staff_idx").on(
+      table.organization_id,
+      table.staff_number,
+    ),
     orgIdx: index("teachers_org_idx").on(table.organization_id),
   }),
 );
-
-export const teacherRelations = relations(teachers, ({ one, many }) => ({
-  organization: one(organizations, {
-    fields: [teachers.organization_id],
-    references: [organizations.id],
-  }),
-  user: one(users, { fields: [teachers.user_id], references: [users.id] }),
-  subjects: many(teacherSubjects),
-  attendances: many(attendances),
-  examResults: many(examResults),
-}));
 
 // ============================================================================
 // Subjects
@@ -313,7 +273,10 @@ export const subjects = pgTable(
       .notNull(),
   },
   (table) => ({
-    codeIdx: uniqueIndex("subjects_code_idx").on(table.code),
+    codeIdx: uniqueIndex("subjects_code_idx").on(
+      table.organization_id,
+      table.code,
+    ),
     orgIdx: index("subjects_org_idx").on(table.organization_id),
   }),
 );
@@ -494,7 +457,10 @@ export const invoices = pgTable(
       .notNull(),
   },
   (table) => ({
-    invoiceNumberIdx: uniqueIndex("invoices_number_idx").on(table.invoice_number),
+    invoiceNumberIdx: uniqueIndex("invoices_number_idx").on(
+      table.organization_id,
+      table.invoice_number,
+    ),
     studentIdx: index("invoices_student_idx").on(table.student_id),
   }),
 );
@@ -565,6 +531,54 @@ export const timetableEntries = pgTable(
     teacherIdx: index("timetable_teacher_idx").on(table.teacher_id),
   }),
 );
+
+// ============================================================================
+// Relations (defined after all tables to avoid circular initialization)
+// ============================================================================
+
+export const organizationRelations = relations(organizations, ({ many }) => ({
+  users: many(users),
+  academicYears: many(academicYears),
+  classes: many(schoolClasses),
+  students: many(students),
+  teachers: many(teachers),
+  subjects: many(subjects),
+}));
+
+export const userRelations = relations(users, ({ one, many }) => ({
+  organization: one(organizations, {
+    fields: [users.organization_id],
+    references: [organizations.id],
+  }),
+  studentProfile: one(students, { fields: [users.id], references: [students.user_id] }),
+  teacherProfile: one(teachers, { fields: [users.id], references: [teachers.user_id] }),
+  attendances: many(attendances),
+  examResults: many(examResults),
+  payments: many(payments),
+}));
+
+export const studentRelations = relations(students, ({ one, many }) => ({
+  organization: one(organizations, {
+    fields: [students.organization_id],
+    references: [organizations.id],
+  }),
+  user: one(users, { fields: [students.user_id], references: [users.id] }),
+  stream: one(streams, { fields: [students.stream_id], references: [streams.id] }),
+  attendances: many(attendances),
+  examResults: many(examResults),
+  payments: many(payments),
+}));
+
+export const teacherRelations = relations(teachers, ({ one, many }) => ({
+  organization: one(organizations, {
+    fields: [teachers.organization_id],
+    references: [organizations.id],
+  }),
+  user: one(users, { fields: [teachers.user_id], references: [users.id] }),
+  subjects: many(teacherSubjects),
+  attendances: many(attendances),
+  examResults: many(examResults),
+}));
 
 // ============================================================================
 // Zod schemas
