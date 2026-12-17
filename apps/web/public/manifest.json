@@ -1,7 +1,10 @@
 {
+  "id": "/",
   "name": "Skulii ERP",
   "short_name": "Skulii",
-  "description": "Complete school management ERP",
+  "description": "School management ERP for modern institutions",
+  "lang": "en-KE",
+  "dir": "ltr",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -13,14 +16,32 @@
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Attendance",
+      "short_name": "Attendance",
+      "url": "/attendance/mark"
+    },
+    {
+      "name": "Exams",
+      "short_name": "Exams",
+      "url": "/exams"
+    },
+    {
+      "name": "Finance",
+      "short_name": "Finance",
+      "url": "/finance"
     }
   ],
   "categories": ["education", "business", "productivity"],
-  "screenshots": []
+  "prefer_related_applications": false
 }

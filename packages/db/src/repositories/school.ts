@@ -1,6 +1,15 @@
 import { db } from "../client";
-import { organizations, users, academicYears, terms } from "../schema";
-import { eq, and } from "drizzle-orm";
+import {
+  organizations,
+  users,
+  academicYears,
+  terms,
+  students,
+  teachers,
+  schoolClasses,
+  subjects,
+} from "../schema";
+import { and, eq, sql } from "drizzle-orm";
 
 export async function getUserByClerkId(clerkUserId: string) {
   const [user] = await db
@@ -132,4 +141,27 @@ export async function getAcademicContext(organizationId: string) {
     .where(eq(terms.academic_year_id, year.id));
 
   return { academicYear: year, terms: yearTerms };
+}
+
+export async function getOrganizationSettings(organizationId: string) {
+  const [organization] = await db
+    .select()
+    .from(organizations)
+    .where(eq(organizations.id, organizationId))
+    .limit(1);
+
+  if (!organization) return null;
+
+  const [stats] = await db
+    .select({
+      users: sql<number>`(select count(*) from ${users} where ${users.organization_id} = ${organizationId})::int`,
+      students: sql<number>`(select count(*) from ${students} where ${students.organization_id} = ${organizationId})::int`,
+      teachers: sql<number>`(select count(*) from ${teachers} where ${teachers.organization_id} = ${organizationId})::int`,
+      classes: sql<number>`(select count(*) from ${schoolClasses} where ${schoolClasses.organization_id} = ${organizationId})::int`,
+      subjects: sql<number>`(select count(*) from ${subjects} where ${subjects.organization_id} = ${organizationId})::int`,
+    })
+    .from(organizations)
+    .where(eq(organizations.id, organizationId));
+
+  return { organization, stats };
 }

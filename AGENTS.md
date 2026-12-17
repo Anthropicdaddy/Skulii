@@ -33,10 +33,12 @@ C:\Users\Peter\Skulii\            <- git root (moved here from C:\Users\Peter on
 │   │   ├── exams/                 Phase 3 (list/create, [id]/marks, results)
 │   │   ├── timetable/             Phase 4 (weekly grid, slot editor)
 │   │   ├── finance/               Phase 5 (overview, fees, invoices, payments, receipts)
+│   │   ├── reports/, settings/    report hub + school profile
+│   │   ├── offline/               PWA offline fallback page
 │   │   ├── setup/                 classes, subjects, academic year
 │   │   └── unauthorized/
-│   ├── src/components/            sidebar, navbar, auth-wrapper, ui/*
-│   ├── src/lib/actions/           server actions: auth, onboarding, students, teachers, attendance, academics, exams, timetable, finance
+│   ├── src/components/            sidebar, navbar, auth-wrapper, pwa, finance-nav, ui/*
+│   ├── src/lib/actions/           server actions: auth, onboarding, students, teachers, attendance, academics, exams, timetable, finance, settings
 │   ├── src/components/finance-nav.tsx  finance section navigation
 │   ├── src/lib/grades.ts          Kenyan grading bands + percentage helper
 │   ├── src/lib/format.ts          KES currency + date formatting helpers
@@ -82,13 +84,17 @@ Never commit env files. If moving the repo, update `.env.local` in all three loc
 8. **Phase 3 — Exams & Results:** `/exams` (list/create/delete with filters), `/exams/[id]/marks` (marks grid with upsert), `/exams/results` (exam analysis + student report cards), `apps/web/src/lib/grades.ts` (Kenyan grading bands). Unique index on `(exam_id, student_id)` added to `exam_results` and pushed to Neon.
 9. **Phase 4 — Timetable:** `/timetable` weekly grid (5 days x 8 periods) with class/stream/term filters, slot add/edit/remove dialog, fixed period times, and repository-level teacher double-booking checks. Org-scoped reference validation for class, stream, subject, teacher, year and term.
 10. **Phase 5 — Finance:** `/finance` overview (billed/collected/outstanding/today + recent activity), `/finance/fees` (fee structures by class/term), `/finance/invoices` (create from fee structure or custom amount, status filters), `/finance/payments` (cash/M-Pesa/bank/cheque, balance validation), `/finance/receipts/[id]` printable receipt. Invoice balances and statuses update on payment; `payment_status` enum from schema is used.
+11. **Phase 6 — PWA + remaining pages:** proper install prompt and service-worker registration in `src/components/pwa.tsx`; `sw.js` now cache-first only for hashed/static assets, network-first for navigation with `/offline` fallback; generated 180/192/512 PNG icons, app shortcuts and full metadata; `/reports` hub, `/settings` school profile, working sidebar sign-out via Clerk `signOut()`; full README.
 
 Git: repo pushed to `https://github.com/Anthropicdaddy/Skulii.git`, branch `main`, GitHub CLI authenticated as `Anthropicdaddy` with git credential helper configured globally.
 
 ## What is next
 
-- **Phase 6 — PWA polish:** install prompt, offline caching, icons, app shortcuts, metadata.
-- **Remaining gaps:** `/reports` and `/settings` sidebar links currently 404 until their pages are built. `/sign-out` link also needs handling. Clerk session-token custom claim `role` must be configured in the Clerk dashboard for middleware RBAC to see it (middleware reads `sessionClaims.role`); otherwise role-guarded routes redirect to `/unauthorized`. No tests yet. README is only a title.
+- **Verification:** run the app against the live Neon database and click through onboarding, exams, timetable and finance flows; DB writes from new modules have been typechecked/built but not exercised via the UI yet.
+- **Clerk RBAC:** configure the `role` custom claim in the Clerk session token so middleware can see it (middleware reads `sessionClaims.role`). Without it, role-guarded routes redirect to `/unauthorized`.
+- **Further modules:** parent/student portals, notifications, M-Pesa callbacks and automated fee schedules.
+- **Quality:** add tests (unit for repositories/grading, e2e for critical flows), improve bulk invoice generation and report exports.
+- **Deployment:** Vercel project with the four env vars; run `pnpm db:push` carefully against production.
 
 ## Conventions / gotchas
 
