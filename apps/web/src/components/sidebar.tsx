@@ -25,6 +25,9 @@ const sidebarItems = [
   { name: "Timetable", href: "/timetable", icon: Calendar },
   { name: "Reports", href: "/reports", icon: BarChart3 },
   { name: "Finance", href: "/finance", icon: CreditCard },
+  { name: "Classes & Streams", href: "/setup/classes", icon: Users },
+  { name: "Subjects", href: "/setup/subjects", icon: BookOpen },
+  { name: "Academic Year", href: "/setup/year", icon: Calendar },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 
