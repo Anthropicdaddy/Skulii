@@ -10,7 +10,9 @@
     "db:studio": "drizzle-kit studio"
   },
   "devDependencies": {
+    "@next/env": "^16.5.2",
     "@school-erp/lib": "workspace:*",
+    "dotenv": "^18.0.10",
     "drizzle-kit": "^0.30.4",
     "tsx": "^4.19.2"
   },
