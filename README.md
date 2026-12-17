@@ -67,7 +67,7 @@ Never commit `.env.local` files.
 
 ```bash
 pnpm exec tsc --noEmit -p apps/web/tsconfig.json   # typecheck
-pnpm --filter web build                            # production build
+pnpm --filter @school-erp/web build                # production build
 pnpm db:push                                       # sync schema to Neon
 pnpm db:studio                                     # browse the database
 ```
