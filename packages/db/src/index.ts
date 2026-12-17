@@ -7,3 +7,4 @@ export * from "./repositories/school";
 export * from "./repositories/academics";
 export * from "./repositories/exams";
 export * from "./repositories/timetable";
+export * from "./repositories/finance";
